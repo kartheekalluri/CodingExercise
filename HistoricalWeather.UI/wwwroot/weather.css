@@ -1,0 +1,21 @@
+body {
+    background: #f4f8fa;
+    color: #173650;
+}
+
+main.container { max-width: 960px; }
+.location { color: #086c71; letter-spacing: .12em; font-size: .8rem; }
+table { font-variant-numeric: tabular-nums; }
+.table > :not(caption) > * > * { padding: 1rem; }
+thead { --bs-table-bg: #173650; --bs-table-color: white; }
+thead th { white-space: nowrap; font-size: .9rem; }
+#sort {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-weight: inherit;
+    padding: .4rem;
+    margin: -.4rem;
+}
+#sort:hover { text-decoration: underline; }
+#sort span { color: #8de7e4; }

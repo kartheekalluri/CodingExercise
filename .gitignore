@@ -57,3 +57,4 @@ TestResult.xml
 nunit-*.xml
 DEV_LOG.md
 /HistoricalWeather.API/weather-data/
+.DS_Store
