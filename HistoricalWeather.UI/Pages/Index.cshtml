@@ -1,0 +1,54 @@
+@page
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historical Weather | Dallas, TX</title>
+    <link rel="stylesheet" href="/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="/weather.css" />
+    <script src="/weather.js" defer></script>
+</head>
+<body>
+    <main class="container py-5" data-url="@Configuration["WeatherApiUrl"]">
+        <header class="d-flex align-items-center gap-3 mb-4">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="39" cy="23" r="15" fill="#f6b842" />
+                <path d="M15 52a11 11 0 0 1-1-22 16 16 0 0 1 31 3 10 10 0 1 1 2 19Z"
+                      fill="#e1f6fa" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <div>
+                <p class="location mb-1 fw-semibold text-uppercase">Dallas, Texas</p>
+                <h1 class="fw-bold mb-0">Historical weather</h1>
+            </div>
+        </header>
+
+        <p id="loading" role="status">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading weather…
+        </p>
+        <p id="error" class="alert alert-danger" role="alert" hidden></p>
+        <p id="empty" role="status" hidden>No valid dates found in dates.txt.</p>
+
+        <div id="results" class="table-responsive rounded-3 border shadow-sm" hidden>
+            <table class="table align-middle mb-0 text-end" aria-label="Daily weather for Dallas, Texas">
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-start" aria-sort="ascending">
+                            <button id="sort" type="button">Date <span aria-hidden="true">↑</span></button>
+                        </th>
+                        <th scope="col">Min temp (°C)</th>
+                        <th scope="col">Max temp (°C)</th>
+                        <th scope="col">Precipitation (mm)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <section id="invalid" class="alert alert-warning mt-4" hidden>
+            <h2 class="h6 fw-bold">Invalid dates in dates.txt</h2>
+            <ul class="mb-0"></ul>
+        </section>
+    </main>
+</body>
+</html>
