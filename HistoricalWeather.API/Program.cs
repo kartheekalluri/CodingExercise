@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSingleton<DateFileReader>();
 builder.Services.AddHttpClient<OpenMeteoClient>();
+builder.Services.AddScoped<WeatherService>();
 
 if (builder.Environment.IsDevelopment())
 {
