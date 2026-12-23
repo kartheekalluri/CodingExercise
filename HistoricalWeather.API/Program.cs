@@ -3,6 +3,7 @@ using HistoricalWeather.API.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSingleton<DateFileReader>();
+builder.Services.AddHttpClient<OpenMeteoClient>();
 
 if (builder.Environment.IsDevelopment())
 {
